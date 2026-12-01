@@ -14,6 +14,10 @@ cd ~/.dotfiles
 ./install zsh      # one package
 ```
 
+On a new machine, distro-builder's bootc installer does both: `--dotfiles
+https://github.com/vonbloom/dotfiles.git` clones the repository, and the first login runs
+`./install`.
+
 - Each top-level directory is a stow package whose tree mirrors `$HOME`
   (`zsh/.config/zsh/.zshrc` -> `~/.config/zsh/.zshrc`). `./install`, run from the repository root,
   restows with `--no-folding`: stow links individual files, never whole directories. Run it again
@@ -38,6 +42,7 @@ cd ~/.dotfiles
 | `ssh` | generic settings only; the hosts of one machine go in `~/.ssh/config.d/` (included, not in the repository) |
 | `syncthing` | a user unit that runs Syncthing from the userland box (below) |
 | `tmux` | vi keys, `C-a` as a second prefix, `h`/`j`/`k`/`l` between panes, the mouse, the status bar at the top |
+| `userland` | `userland.conf`: the image the `userland` and `playground` boxes come from (distro-builder's `deploy-userland` and `userland-update`) |
 | `vscode` | the user settings (podman for the dev containers); its hook installs the Dev Containers extension and the Secret Service flag |
 | `zsh` | the shell (below) |
 | `termux/` | not a stow package: a shortcut for the phone (below) |
