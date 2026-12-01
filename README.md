@@ -63,8 +63,11 @@ cd ~/.dotfiles
   and typst (Obsidian's `[[...]]` links and `![[image]]` embeds included). With vim or nvim
   nothing is written until you save; inside tmux the note opens in a new window.
 - `arkdep-diff`: the package changes between the running arkdep deployment and the previous one.
-- `vm-console [vmid]`: the SPICE console of a Proxmox VM in `remote-viewer`, starting the VM if it
-  is stopped; the launcher entry "Windows" opens one VM's console.
+- `vm-console [--spice] [vmid]`: the screen of a Proxmox VM, starting the VM if it is stopped:
+  Remote Desktop in `sdl-freerdp3` (H.264/AVC 444, transparency and animations, the resolution
+  follows the window; the password is asked in a dialog), or with `--spice` its SPICE console in
+  `remote-viewer`, which also passes USB devices to the VM. The launcher entries "Windows" and
+  "Windows (SPICE)" open one VM each way.
 
 ## Syncthing
 

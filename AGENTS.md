@@ -92,10 +92,14 @@ speaks Catalan; code, comments and commit messages are in English.
 - `userland` / `playground`: `playground` is a symlink to `userland` (box taken from `$0`). Inside
   its own box it runs the command directly; from another container it refuses. The aliases `ul`
   and `pg` shadow util-linux `ul`/`pg` in interactive shells only.
-- `vm-console`: the ticket comes from `pvesh create /nodes/<node>/qemu/<vmid>/spiceproxy` over root
-  SSH and lasts seconds, so the `.vv` is written to `~/.cache` and opened at once (remote-viewer
-  deletes it). Errors also go to `notify-send`: the launcher entry has no terminal. Its `Exec` is an
-  absolute path: the sway session's PATH lacks `~/.local/bin`.
+- `vm-console`: the SPICE ticket comes from `pvesh create /nodes/<node>/qemu/<vmid>/spiceproxy` over
+  root SSH and lasts seconds, so the `.vv` is written to `~/.cache` and opened at once
+  (remote-viewer deletes it). For Remote Desktop the address comes from `qm guest cmd <vmid>
+  network-get-interfaces` (the VM's DHCP address is not fixed), retried while the VM boots, then
+  the script waits for TCP 3389 before starting FreeRDP: with the port closed it fails at once.
+  `/cert:tofu` keeps the VM's self-signed certificate in `~/.config/freerdp`. Errors also go to
+  `notify-send`: the launcher entries have no terminal. Their `Exec` is an absolute path: the sway
+  session's PATH lacks `~/.local/bin`.
 - `note`: with vim/nvim the new lines go into the buffer through `-c` (strings quoted as Vim
   literals, so any note name works): the old script `touch`ed the file first and left empty notes.
   Inside tmux it runs `tmux new-window` with an argument list, no shell. On the host, `export`

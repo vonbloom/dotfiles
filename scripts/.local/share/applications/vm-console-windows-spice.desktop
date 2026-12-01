@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows (SPICE)
+Comment=SPICE console of the Windows VM, for USB devices; started if it is stopped
+Exec=/home/roger/.local/bin/vm-console --spice 206
+Icon=computer
+Terminal=false
+Categories=Network;RemoteAccess;
