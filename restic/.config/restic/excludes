@@ -1,0 +1,12 @@
+# My exclusions from the machine's backups (the host image's restic-backup), on top of the image's
+# own (the caches, the trash, the boxes' storage). Patterns relative to the home, restic's syntax:
+# a pattern ending in /* leaves out a directory's contents only, never a file of that name.
+# Downloads are neither synced nor backed up
+Baixades
+# Claude Code downloads its versions again
+.local/share/claude/versions/*
+# What the projects' builds and package managers make again: dependencies, build output
+Projectes/**/node_modules/*
+Projectes/**/.dart_tool/*
+Projectes/**/.gradle/*
+Projectes/*/build/*

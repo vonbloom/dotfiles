@@ -37,6 +37,7 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 | `git` | the user and GPG-signed commits |
 | `gnupg` | GnuPG and gpg-agent (also the SSH agent), `gpg-backup`, `gpg-restore`, `install-ssh-key`: [gnupg/README.md](gnupg/README.md) |
 | `icons` | the icon theme `Adwaita-Sidebar`: Adwaita plus colour Home and Recent icons in Thunar's side pane, set by its hook |
+| `restic` | `excludes`: what the host image's backups (`restic-backup`) leave out of my home besides its own exclusions: downloads, dependencies and build output of the projects. A machine's `~/.config/restic/pre-backup` (a database dump before each backup) is that machine's, not here |
 | `scripts` | `userland`, `playground`, `note`, `arkdep-diff`, `vm-console` (below) |
 | `squeezelite` | a user unit that runs squeezelite, a Lyrion player, from the userland box (below) |
 | `ssh` | generic settings only; the hosts of one machine go in `~/.ssh/config.d/` (included, not in the repository) |
