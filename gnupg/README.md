@@ -66,7 +66,8 @@ certificate). Keep two copies off the laptop.
    ```bash
    gpg-backup ~
    ```
-3. Copy it to a USB stick:
+3. Copy it to a USB stick (`restic-backup --export <stick>`, on a host image with it, makes the
+   backup there by itself, next to the machine's restic settings and repository):
    ```bash
    lsblk                               # find the stick, e.g. /dev/sda1
    udisksctl mount -b /dev/sda1        # mounted at /run/media/roger/<label>

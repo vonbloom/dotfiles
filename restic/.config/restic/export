@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# What restic-backup --export <directory> (the host image's) adds to the USB stick, besides the
+# machine's restic settings and repository: the GnuPG keys' backup. Once a day: gpg-backup never
+# overwrites one
+
+set -euo pipefail
+
+if [[ -e $1/gnupg-backup-$(date +%F).tar.gz ]]; then
+	echo "The GnuPG keys' backup of today is there already"
+else
+	gpg-backup "$1"
+fi
