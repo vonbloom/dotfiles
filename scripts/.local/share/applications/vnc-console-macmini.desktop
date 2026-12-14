@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mac mini
+Comment=Screen of the Mac mini, over VNC
+Exec=/home/roger/.local/bin/vnc-console macmini
+Icon=computer
+Terminal=false
+Categories=Network;RemoteAccess;

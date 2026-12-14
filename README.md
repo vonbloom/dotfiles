@@ -38,7 +38,7 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 | `gnupg` | GnuPG and gpg-agent (also the SSH agent), `gpg-backup`, `gpg-restore`, `install-ssh-key`: [gnupg/README.md](gnupg/README.md) |
 | `icons` | the icon theme `Adwaita-Sidebar`: Adwaita plus colour Home and Recent icons in Thunar's side pane, set by its hook |
 | `restic` | `excludes`: what the host image's backups (`restic-backup`) leave out of my home besides its own exclusions: downloads, dependencies and build output of the projects; `export`: what `restic-backup --export <directory>` adds to its USB stick, the GnuPG keys (`gpg-backup`). A machine's `~/.config/restic/pre-backup` (a database dump before each backup) is that machine's, not here |
-| `scripts` | `userland`, `playground`, `note`, `arkdep-diff`, `vm-console` (below) |
+| `scripts` | `userland`, `playground`, `note`, `arkdep-diff`, `vm-console`, `vnc-console` (below) |
 | `squeezelite` | a user unit that runs squeezelite, a Lyrion player, from the userland box (below) |
 | `ssh` | generic settings only; the hosts of one machine go in `~/.ssh/config.d/` (included, not in the repository) |
 | `syncthing` | a user unit that runs Syncthing from the userland box (below) |
@@ -74,6 +74,11 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
   follows the window; the password is asked in a dialog), or with `--spice` its SPICE console in
   `remote-viewer`, which also passes USB devices to the VM. The launcher entries "Windows" and
   "Windows (SPICE)" open one VM each way.
+- `vnc-console <SSH alias>`: the screen of a machine over VNC (macOS's Screen Sharing) in
+  `remote-viewer`, with the address and the user of an SSH alias of `~/.ssh/config.d/`. It asks for
+  the password each time, unless the keyring has it:
+  `secret-tool store --label="Mac mini" vnc macmini`. The launcher entry "Mac mini" opens the alias
+  `macmini`.
 
 ## Syncthing
 

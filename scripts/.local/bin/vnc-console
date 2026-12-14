@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# The screen of a machine over VNC (macOS's Screen Sharing), in remote-viewer:
+#
+#   vnc-console <SSH alias>
+#
+# The address and the user come from the alias (~/.ssh/config.d/, outside the dotfiles); nothing
+# goes over SSH. remote-viewer asks for the password, unless the keyring has it:
+#   secret-tool store --label="<name>" vnc <SSH alias>
+# Both go to remote-viewer (from the userland box) in a .vv file in memory, which it deletes once
+# read. Errors also go to a notification: the launcher entries have no terminal.
+
+set -euo pipefail
+
+PATH=$HOME/.local/bin:$PATH
+
+die() {
+	echo "vnc-console: $*" >&2
+	notify-send -a vnc-console "VNC" "$*" 2>/dev/null || true
+	exit 1
+}
+
+(($# == 1)) || die "usage: vnc-console <SSH alias>"
+host=$(ssh -G "$1" | awk '$1 == "hostname" { print $2 }')
+user=$(ssh -G "$1" | awk '$1 == "user" { print $2 }')
+[[ $host != "$1" ]] || die "no SSH alias $1 in ~/.ssh/config.d/"
+timeout 5 bash -c ">/dev/tcp/$host/5900" 2>/dev/null || die "$1 does not answer (off, asleep, or Screen Sharing disabled)"
+
+vv=$(mktemp --suffix=.vv -p "$XDG_RUNTIME_DIR" vnc-console.XXXXXX)
+{
+	printf '[virt-viewer]\ntype=vnc\nhost=%s\nport=5900\nusername=%s\ndelete-this-file=1\n' "$host" "$user"
+	if password=$(secret-tool lookup vnc "$1" 2>/dev/null) && [[ -n $password ]]; then
+		printf 'password=%s\n' "$password"
+	fi
+} >"$vv"
+exec remote-viewer --title "$1" "$vv"
