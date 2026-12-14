@@ -1,2 +1,12 @@
 #!/bin/sh
-mkdir -p "$XDG_CACHE_HOME/zsh"
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+state=${XDG_STATE_HOME:-$HOME/.local/state}/zsh
+mkdir -p "$cache" "$state"
+
+# The history was in the cache until 2026-12-14: moved once, with what new shells already wrote in
+# the new file after it. A link stays behind for the shells still open with the old path
+if [ -f "$cache/history" ] && [ ! -L "$cache/history" ]; then
+	[ ! -f "$state/history" ] || cat "$state/history" >>"$cache/history"
+	mv "$cache/history" "$state/history"
+	ln -s "$state/history" "$cache/history"
+fi

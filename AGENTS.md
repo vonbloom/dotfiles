@@ -85,7 +85,9 @@ speaks Catalan; code, comments and commit messages are in English.
   binds Tab to its own completion), then the plugins, so that fzf-tab takes Tab back and
   syntax-highlighting wraps every widget.
 - The completion dump is per environment: `$XDG_CACHE_HOME/zsh/zcompdump-${CONTAINER_ID:-host}`.
-- History lives in `$XDG_CACHE_HOME/zsh/history` (the dir is created by `zsh/install`).
+- History lives in `$XDG_STATE_HOME/zsh/history` (`history.zsh` creates the directory). Until
+  2026-12-14 it was in `$XDG_CACHE_HOME`, outside the backups: a reinstall lost it. `zsh/install` moves
+  an old one.
 
 ## Scripts (`scripts/.local/bin`, `scripts/.local/share/applications`)
 

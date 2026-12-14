@@ -1,5 +1,7 @@
 HISTSIZE=100000
-HISTFILE="${XDG_CACHE_HOME}/zsh/history"
+# State, not cache: the backups leave ~/.cache out
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}  # zsh does not create it, and would save nothing
 SAVEHIST=$HISTSIZE
 
 setopt APPEND_HISTORY        # append to history file (Default)
