@@ -34,8 +34,13 @@ gpg --output ~/.gnupg/openpgp-revocs.d/<fingerprint>.rev --gen-revoke <fingerpri
 
 ## Restore the keys
 ```bash
+cd ~/.dotfiles && ./install gnupg      # the config first, see below
 gpg-restore gnupg-backup-YYYY-MM-DD.tar.gz
 ```
+The config first: `common.conf` has `use-keyboxd`, and keys imported without it go to another store
+(`pubring.kbx`), where gpg no longer looks once it is linked. If stow refuses because of an existing
+`sshcontrol`, gpg-agent made it when it started without the config: remove it if it lists no key.
+
 Imports keys and owner trust (merging with what is there), adds missing revocation certificates
 and reloads the agent. SSH then works with the subkeys in `sshcontrol`.
 

@@ -33,6 +33,7 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 | Package | What it holds |
 |---|---|
 | `brave` | `brave-origin-flags.conf`: the passwords in the host's Secret Service (below) |
+| `claude` | only a hook, which installs Claude Code in the home when it is missing (a new home, or one restored from a backup, which leaves the binary out) |
 | `fastfetch` | the default modules, with a Packages line that counts the host and `userland`, and the disks without a bootc image's read-only root |
 | `git` | the user and GPG-signed commits |
 | `gnupg` | GnuPG and gpg-agent (also the SSH agent), `gpg-backup`, `gpg-restore`, `install-ssh-key`: [gnupg/README.md](gnupg/README.md) |

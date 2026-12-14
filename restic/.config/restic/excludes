@@ -1,9 +1,10 @@
 # My exclusions from the machine's backups (the host image's restic-backup), on top of the image's
 # own (the caches, the trash, the boxes' storage). Patterns relative to the home, restic's syntax:
 # a pattern ending in /* leaves out a directory's contents only, never a file of that name.
-# Downloads are neither synced nor backed up
-Baixades
-# Claude Code downloads its versions again
+# Downloads are neither synced nor backed up. Their directory is: without it after a restore,
+# xdg-user-dirs-update points the downloads at the home itself
+Baixades/*
+# Claude Code's binaries: it downloads them again (the claude package's hook, after a restore)
 .local/share/claude/versions/*
 # What the projects' builds and package managers make again: dependencies, build output
 Projectes/**/node_modules/*

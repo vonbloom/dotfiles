@@ -1,0 +1,18 @@
+#!/bin/sh
+# Claude Code, with its own installer: it lives in the home (~/.local/share/claude, linked from
+# ~/.local/bin/claude), the same for the host and the boxes, and updates itself. The backups leave
+# the binary out (the restic package), so in a restored home the link points to nothing: -x follows it
+if [ -x "$HOME/.local/bin/claude" ]; then
+	echo "Already installed: Claude Code"
+	exit 0
+fi
+
+echo "Installing Claude Code..."
+# With a time limit: the first login of a new machine runs ./install and has two minutes for all of
+# it. No terminal on stdin: timeout puts the installer in the background of it, where reading stops
+if script=$(curl -fsSL --max-time 15 https://claude.ai/install.sh) &&
+	timeout 90 bash -c "$script" </dev/null; then
+	exit 0
+fi
+echo "Claude Code not installed (no network?): run ./install claude again" >&2
+exit 1
