@@ -169,6 +169,31 @@ speaks Catalan; code, comments and commit messages are in English.
   `-o pipewire` is PipeWire's ALSA device (`squeezelite -l`), present in the box. ffmpeg is linked
   in, not loaded at run time, so the package needs it (mpv in the box does too).
 
+## Brave extensions
+
+- `brave-extensions/` is in `NOT_PACKAGES`: `--load-extension` in `brave-origin-flags.conf` loads the
+  directories of the repository itself, so a pull plus a restart of Brave updates them. Brave Origin
+  159 still honours the flag (checked 2026-12-15: loaded as `UNPACKED`, enabled, no errors). The
+  launcher (`brave-origin` in the box) passes the lines as they are, with no expansion: the path is
+  absolute.
+- `teams-agc` runs in the page's world (`"world": "MAIN"`) at `document_start`, before Teams' own
+  scripts: an isolated-world content script cannot change the page's calls. It wraps
+  `MediaDevices.prototype.getUserMedia` and `MediaStreamTrack.prototype.applyConstraints`.
+- What Teams asks (2026-12-15, a `teams.live.com` light meeting joined as a guest, read in
+  `brave://webrtc-internals`): `{"echoCancellation": {"ideal": false}, "autoGainControl": {"ideal":
+  false}, "noiseSuppression": {"ideal": false}, "deviceId": {"exact": [...]}}`. Meet's request names
+  none of them, so Brave's defaults (all on) apply.
+- Chromium's gain control also sets the PipeWire source volume: in one Meet call it took a headset
+  microphone set by hand to 150 % down to 88 %.
+- No Node or other JS runtime on the host or in userland. Testing: the wrapper logic against stubbed
+  `MediaDevices`/`MediaStreamTrack` in a throwaway `node` container; the extension in a throwaway
+  headless Brave (`--headless=new --remote-debugging-port=<port> --user-data-dir=<scratch>
+  --load-extension=<dir>`) driven over CDP from that container (`--network host`):
+  `chrome.developerPrivate.getExtensionsInfo()` on `chrome://extensions` lists it, and
+  `Fetch.fulfillRequest` serves a fake `https://teams.live.com/` page without network, where
+  `MediaDevices.prototype.getUserMedia` must be the wrapper (native on another domain). Headless
+  `--dump-dom` hung without output.
+
 ## Termux (phone)
 
 - `termux/` is not a stow package (`install` skips it, `NOT_PACKAGES`): Termux:Widget only runs

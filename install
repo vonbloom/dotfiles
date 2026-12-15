@@ -33,8 +33,9 @@ stow_target() {
 	fi
 }
 
-# Not stow packages: files for other devices, copied by hand (see README.md)
-NOT_PACKAGES=(termux)
+# Not stow packages (see README.md): files for other devices, copied by hand; Brave extensions,
+# loaded by Brave from the repository itself
+NOT_PACKAGES=(termux brave-extensions)
 
 if [[ -n $PKG ]]; then
 	if [[ " ${NOT_PACKAGES[*]} " == *" $PKG "* ]]; then

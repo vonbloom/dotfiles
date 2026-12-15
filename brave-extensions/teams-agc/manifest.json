@@ -1,0 +1,20 @@
+{
+	"manifest_version": 3,
+	"name": "Teams AGC",
+	"version": "1.0",
+	"description": "Turns the browser's automatic gain control on for the microphone in Microsoft Teams, which asks for it off.",
+	"content_scripts": [
+		{
+			"matches": [
+				"https://*.teams.live.com/*",
+				"https://*.teams.microsoft.com/*",
+				"https://*.teams.cloud.microsoft/*"
+			],
+			"js": ["agc.js"],
+			"run_at": "document_start",
+			"all_frames": true,
+			"match_origin_as_fallback": true,
+			"world": "MAIN"
+		}
+	]
+}

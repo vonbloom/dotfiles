@@ -32,7 +32,8 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 
 | Package | What it holds |
 |---|---|
-| `brave` | `brave-origin-flags.conf`: the passwords in the host's Secret Service (below) |
+| `brave` | `brave-origin-flags.conf`: the passwords in the host's Secret Service, and the extensions of `brave-extensions/` (below) |
+| `brave-extensions/` | not a stow package: unpacked extensions that `brave-origin-flags.conf` loads from here, `teams-agc` (below) |
 | `claude` | only a hook, which installs Claude Code in the home when it is missing (a new home, or one restored from a backup, which leaves the binary out) |
 | `fastfetch` | the default modules, with a Packages line that counts the host and `userland`, and the disks without a bootc image's read-only root |
 | `git` | the user and GPG-signed commits |
@@ -113,6 +114,25 @@ Without it squeezelite looks for a server on the LAN, but the host's firewall dr
 The hook enables the unit only once the userland box has squeezelite (an image built after
 2026-11-09). The waybar of the host images shows what the player plays (distro-builder, the
 music module).
+
+## Teams microphone (`brave-extensions/teams-agc`)
+
+Microsoft Teams on the web asks the browser for the microphone with its automatic gain control off
+and adds no gain of its own, so a quiet microphone that sounds fine in Google Meet (which leaves it
+on) is barely heard in Teams. `teams-agc` turns it on in the Teams pages (`teams.live.com`,
+`teams.microsoft.com`, `teams.cloud.microsoft`); echo cancellation and noise suppression stay off,
+as Teams asks, since it does them itself.
+
+`brave-origin-flags.conf` loads it from the repository at every start of Brave, in every profile
+(`--load-extension`): nothing to install by hand. The path there is absolute, the repository in
+`~/.dotfiles` of `/var/home/roger`. The flag takes effect when Brave starts, so a Brave already
+running needs every window closed first; the same after a change to the extension, or its reload
+button in `brave://extensions`. Like any extension, it runs in incognito windows only if its details
+there allow it. To check it, open `brave://webrtc-internals` before the call: under getUserMedia
+Requests, the audio constraints of the Teams page read `"autoGainControl": true`.
+
+With the gain control on, Brave also moves the microphone's volume in PipeWire during a call, as it
+does in Meet: a level set by hand does not hold.
 
 ## Termux (phone)
 
