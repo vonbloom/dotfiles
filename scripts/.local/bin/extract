@@ -1,0 +1,26 @@
+#!/bin/sh
+# Usage: extract <archive>...
+# Unpacks each archive where it is: a zip (also .odt, .apk) into a directory named after it, with
+# unzip or, where there is none (the host images, the userland box), bsdtar; .tgz and .bz2 with tar
+
+if [ -z "$1" ]; then
+    echo "Usage: extract <archive>..."
+else
+    for file in "$@"
+    do
+        if [ -f "$file" ]; then
+            extension="${file##*.}"
+            filename="${file%.*}"
+            echo "Extracting $file"
+            case "$extension" in
+                zip|ZIP|odt|apk) mkdir "$filename" &&
+                    if command -v unzip >/dev/null 2>&1; then unzip "$file" -d "$filename"
+                    else bsdtar -xf "$file" -C "$filename"; fi;;
+                tgz|bz2) tar xvf "$file" ;;
+                *) echo "$file has an unknown format"; exit 1;;
+            esac && echo "$file extracted successfully"
+        else
+            echo "File does not exist"; exit 1
+        fi
+    done
+fi
