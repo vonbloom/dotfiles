@@ -89,10 +89,11 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 
 `./install syncthing`, on the host, enables Syncthing's user unit, which the host image carries
 (distro-builder's workstation module). Its state (config, keys, database) is in
-`~/.local/state/syncthing`, the web UI on http://127.0.0.1:8384. Three folders, each shared with a
+`~/.local/state/syncthing`, the web UI on http://127.0.0.1:8384. Its folders are shared with a
 Syncthing instance on a server that keeps the versions: Notes (`~/Notes`, also with the phone),
-Documents (`~/Documents`) and Imatges (`~/Imatges`). The laptops and the phone pair only with the
-server.
+Documents (`~/Documents`), Imatges (`~/Imatges`) and Fons de pantalla (`~/.local/share/wallpapers`,
+the wallpapers, shared with the laptops' other users too: what one adds or deletes changes for all).
+The laptops and the phone pair only with the server.
 
 What goes where in the home: git repositories in `~/Projectes` (synced by git), files to keep in
 `~/Documents` and `~/Imatges`, `~/Baixades` neither synced nor backed up. A laptop that already has

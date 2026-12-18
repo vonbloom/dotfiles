@@ -146,6 +146,9 @@ speaks Catalan; code, comments and commit messages are in English.
   phone: a folder inside another synced folder would be synced by both. The first merge of the
   laptops' copies (2026-10-20) compared sha256 manifests of every copy, resolved the one conflict
   by hand and moved code out of Documents.
+- Before adding the wallpapers folder on a machine, create an empty `.stfolder` in it: Syncthing
+  puts a `.txt` in the one it creates, and the image's wallpaper scripts take every file under
+  `~/.local/share/wallpapers` for a picture (`find -type f`).
 
 ## Squeezelite
 
