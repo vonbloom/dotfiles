@@ -43,7 +43,7 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 | `scripts` | `userland`, `playground`, `note`, `arkdep-diff`, `vm-console`, `vnc-console`, `extract` (below) |
 | `squeezelite` | a user unit that runs squeezelite, a Lyrion player, from the userland box (below) |
 | `ssh` | generic settings only; the hosts of one machine go in `~/.ssh/config.d/` (included, not in the repository) |
-| `syncthing` | a user unit that runs Syncthing from the userland box (below) |
+| `syncthing` | only a hook, which enables the host image's Syncthing (below) |
 | `tmux` | vi keys, `C-a` as a second prefix, `h`/`j`/`k`/`l` between panes, the mouse, the status bar at the top |
 | `userland` | `userland.conf`: the image the `userland` and `playground` boxes come from (distro-builder's `deploy-userland` and `userland-update`) |
 | `vscode` | the user settings (podman for the dev containers); its hook installs the Dev Containers extension and the Secret Service flag |
@@ -87,20 +87,18 @@ https://github.com/vonbloom/dotfiles.git` clones the repository, and the first l
 
 ## Syncthing
 
-`./install syncthing`, on the host, enables a user unit that runs Syncthing from the userland
-box. Its state (config, keys, database) is in `~/.local/state/syncthing`, the web UI on
-http://127.0.0.1:8384. Three folders, each shared with a Syncthing instance on a server that keeps
-the versions: Notes (`~/Notes`, also with the phone), Documents (`~/Documents`) and Imatges
-(`~/Imatges`). The laptops and the phone pair only with the server.
+`./install syncthing`, on the host, enables Syncthing's user unit, which the host image carries
+(distro-builder's workstation module). Its state (config, keys, database) is in
+`~/.local/state/syncthing`, the web UI on http://127.0.0.1:8384. Three folders, each shared with a
+Syncthing instance on a server that keeps the versions: Notes (`~/Notes`, also with the phone),
+Documents (`~/Documents`) and Imatges (`~/Imatges`). The laptops and the phone pair only with the
+server.
 
 What goes where in the home: git repositories in `~/Projectes` (synced by git), files to keep in
 `~/Documents` and `~/Imatges`, `~/Baixades` neither synced nor backed up. A laptop that already has
 files in a folder merges them with the others' on its first sync: files on one side only are
 copied, a path with different contents keeps the newer one plus a `.sync-conflict-*` copy of the
 other, and deletions are not carried over. Compare the copies first.
-
-Syncthing keeps userland running, so `userland-update` always asks before replacing the box; the
-unit starts Syncthing again in the new one.
 
 ## Squeezelite
 

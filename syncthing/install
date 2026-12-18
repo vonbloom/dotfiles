@@ -1,7 +1,12 @@
 #!/bin/sh
-# The unit belongs to the host's systemd user manager, not to a box
+# The unit is the host image's (distro-builder's workstation module), run by the host's systemd user
+# manager
 if [ -n "$CONTAINER_ID" ]; then
 	echo "In the $CONTAINER_ID box: run ./install syncthing on the host to enable Syncthing"
+	exit 0
+fi
+if [ ! -x /usr/bin/syncthing ]; then
+	echo "No Syncthing in this host image: update it (sudo bootc-update, reboot), then run this again"
 	exit 0
 fi
 systemctl --user daemon-reload

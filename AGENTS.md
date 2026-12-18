@@ -135,28 +135,31 @@ speaks Catalan; code, comments and commit messages are in English.
 
 ## Syncthing
 
-- The unit runs `distrobox-enter --name userland -- syncthing serve` under the host's systemd user
-  manager; the install hook enables it on the host only. Each machine has its own device ID.
+- The unit is the package's, from the host image (workstation module, since 2026-12-18); the install
+  hook enables it on the host only. Each machine has its own device ID. Until then a unit here ran
+  the userland box's Syncthing (`distrobox-enter`, the pattern squeezelite keeps, below).
+- A `syncthing.service` in `~/.config/systemd/user` overrides the package's: the switch disabled
+  and stopped the old unit and took its link out before enabling the package's. Never two
+  Syncthings on the same `~/.local/state/syncthing`.
 - The laptops dial the server, so nftables opens nothing. Notes is outside `~/Documents` (until
   2026-10-20 in `~/Documents/notes`) so that Documents can be a folder of its own without the
   phone: a folder inside another synced folder would be synced by both. The first merge of the
   laptops' copies (2026-10-20) compared sha256 manifests of every copy, resolved the one conflict
   by hand and moved code out of Documents.
-- Stopping the unit stops Syncthing cleanly (conmon passes SIGTERM on and waits; podman exec itself
-  exits 1, hence `SuccessExitStatus=1`). When `userland-update` replaces the box Syncthing dies with
-  it and `Restart=always` starts it in the new one; meanwhile `StandardInputText=n` answers
-  distrobox-enter's "Create it now? [Y/n]", which an empty stdin takes as yes (a box from
-  `archlinux:latest`).
-- `ExecStartPre` starts a stopped box without `INVOCATION_ID`: with that variable set, podman
-  leaves the conmon of a container it starts in the caller's systemd unit, so a box this unit
-  started (the first one after boot) stopped with every restart of Syncthing. Only the box: the
-  exec of `ExecStart` keeps the variable, its conmon in the unit is what passes the stop on.
 
 ## Squeezelite
 
-- The unit is syncthing's pattern: `distrobox-enter` from the host's user manager, the box
-  started first without `INVOCATION_ID`, `StandardInputText=n`, `Restart=always`,
-  `SuccessExitStatus=1` (podman exec exits 1 when the unit stops it, squeezelite exits cleanly).
+- The unit runs the player in the userland box from the host's user manager (`squeezelite-player`
+  ends in `distrobox-enter`). Stopping it stops squeezelite cleanly (conmon passes SIGTERM on and
+  waits; podman exec itself exits 1, hence `SuccessExitStatus=1`). When `userland-update` replaces
+  the box the player dies with it and `Restart=always` starts it in the new one; meanwhile
+  `StandardInputText=n` answers distrobox-enter's "Create it now? [Y/n]", which an empty stdin
+  takes as yes (a box from `archlinux:latest`).
+- `ExecStartPre` starts a stopped box without `INVOCATION_ID`: with that variable set, podman
+  leaves the conmon of a container it starts in the caller's systemd unit, so a box the unit
+  started (the first one after boot) stopped with every restart of it (found with Syncthing's
+  unit, the same pattern until 2026-12-18). Only the box: the exec of `ExecStart` keeps the
+  variable, its conmon in the unit is what passes the stop on.
 - The server must be given (`-s`): squeezelite's discovery broadcasts to UDP 3483 and the server
   answers from its own address, which the host's nftables does not take for the reply of a
   tracked connection (the broadcast went to 255.255.255.255) and drops. Found 2026-11-09: the
